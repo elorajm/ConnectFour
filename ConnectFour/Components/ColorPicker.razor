@@ -1,0 +1,83 @@
+@* Lets the player pick custom colors for the board and pieces using HSL sliders. *@
+
+<div class="color-picker">
+    <p>@name</p>
+    <div @ref="ColorDiv" style="background-color: @ColorString;"></div>
+
+    <label>
+        Hue
+        <div class="mixed-input">
+            <input type="range" @bind-value="hue" @bind-value:event="oninput" min="0" max="360" step="1" />
+            <input type="number" @bind-value="hue" @bind-value:event="oninput" />
+        </div>
+    </label>
+
+    <label>
+        Saturation
+        <div class="mixed-input">
+            <input type="range" @bind-value="saturation" @bind-value:event="oninput" min="0" max="100" step="1" />
+            <input type="number" @bind-value="saturation" @bind-value:event="oninput" />
+        </div>
+    </label>
+
+    <label>
+        Luminance
+        <div class="mixed-input">
+            <input type="range" @bind-value="luminance" @bind-value:event="oninput" min="0" max="100" step="1" />
+            <input type="number" @bind-value="luminance" @bind-value:event="oninput" />
+        </div>
+    </label>
+</div>
+
+@code {
+    [Parameter] public string name { get; set; } = string.Empty;
+    private ElementReference ColorDiv { get; set; }
+
+    [Parameter]
+    public int hue
+    {
+        get => field;
+        set
+        {
+            if (hue != value)
+            {
+                field = Math.Clamp(value, 0, 360);
+                SendColorToParent();
+            }
+        }
+    }
+
+    [Parameter]
+    public int saturation
+    {
+        get => field;
+        set
+        {
+            if (saturation != value)
+            {
+                field = Math.Clamp(value, 0, 100);
+                SendColorToParent();
+            }
+        }
+    }
+
+    [Parameter]
+    public int luminance
+    {
+        get => field;
+        set
+        {
+            if (luminance != value)
+            {
+                field = Math.Clamp(value, 0, 100);
+                SendColorToParent();
+            }
+        }
+    }
+
+    public string ColorString => $"hsl({hue}, {saturation}%, {luminance}%)";
+
+    [Parameter] public EventCallback<string> OnColorSent { get; set; }
+
+    private void SendColorToParent() => OnColorSent.InvokeAsync(ColorString);
+}

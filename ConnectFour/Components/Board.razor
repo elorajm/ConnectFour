@@ -1,0 +1,168 @@
+@using System.Drawing
+@inject GameState State
+@inject IJSRuntime JS
+
+<HeadContent>
+    <style>
+        .board {
+            display: grid;
+            grid-template-columns: repeat(7, 70px);
+            grid-template-rows: repeat(6, 70px);
+            gap: 5px;
+            justify-content: center;
+            background-color: @boardColor;
+            border: 8px solid @boardColor;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 1rem auto;
+        }
+
+        .cell {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .piece {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            transition: transform 0.3s ease-in;
+        }
+
+        nav {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        nav span {
+            cursor: pointer;
+            font-size: 1.5rem;
+            padding: 0 10px;
+        }
+
+        article {
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        button {
+            margin-top: 10px;
+        }
+
+        .alert-info, .alert-danger {
+            display: block;
+            margin: 0.5rem auto;
+        }
+
+        .color-picker-area {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+    </style>
+</HeadContent>
+
+<div>
+    <nav>
+        @for (byte i = 0; i < 7; i++)
+        {
+            var col = i;
+            <span title="Click to drop a piece" @onclick="() => PlayPiece(col)">🔽</span>
+        }
+    </nav>
+
+    <article>
+        <h4>@winnerMessage</h4>
+        <button style="@ResetStyle" @onclick="ResetGame">Reset Game</button>
+        <span class="alert-danger">@errorMessage</span>
+        <span class="alert-info">@CurrentTurn</span>
+    </article>
+
+    <div class="board">
+        @for (var i = 0; i < 42; i++)
+        {
+            var colorStyle = pieces[i] switch
+            {
+                "p1" => $"background-color: {player1Color}",
+                "p2" => $"background-color: {player2Color}",
+                _ => ""
+            };
+
+            <div class="cell">
+                <div id="piece-@i" class="piece" style="@colorStyle"></div>
+            </div>
+        }
+    </div>
+
+    <div class="color-picker-area">
+        <ColorPicker @rendermode="InteractiveServer" OnColorSent="HandlePlayer1Color" name="Player 1 Color" hue="360" saturation="50" luminance="50" />
+        <ColorPicker @rendermode="InteractiveServer" OnColorSent="HandlePlayer2Color" name="Player 2 Color" hue="55" saturation="50" luminance="50" />
+        <ColorPicker @rendermode="InteractiveServer" OnColorSent="HandleBoardColor" name="Board Color" hue="200" saturation="50" luminance="30" />
+    </div>
+</div>
+
+@code {
+    protected override void OnInitialized() => State.ResetBoard();
+
+    public string player1Color { get; set; } = "red";
+    public string player2Color { get; set; } = "blue";
+    public string boardColor { get; set; } = "yellow";
+
+    private string[] pieces = new string[42];
+    private string winnerMessage = string.Empty;
+    private string errorMessage = string.Empty;
+
+    private void HandlePlayer1Color(string value) => player1Color = value;
+    private void HandlePlayer2Color(string value) => player2Color = value;
+    private void HandleBoardColor(string value) => boardColor = value;
+
+    private void PlayPiece(byte col)
+    {
+        errorMessage = string.Empty;
+        try
+        {
+            var player = State.PlayerTurn;
+            var landingSpot = State.PlayPiece(col);
+
+            if (landingSpot < 0 || landingSpot >= pieces.Length)
+                throw new IndexOutOfRangeException("Calculated index was outside the board.");
+
+            pieces[landingSpot] = player == 1 ? "p1" : "p2";
+
+            winnerMessage = State.CheckForWin() switch
+            {
+                GameState.WinState.Player1_Wins => "Player 1 Wins!",
+                GameState.WinState.Player2_Wins => "Player 2 Wins!",
+                GameState.WinState.Tie => "It's a tie!",
+                _ => ""
+            };
+
+            JS.InvokeAsync<string>("Test", $"piece-{landingSpot}");
+        }
+        catch (ArgumentException ex)
+        {
+            errorMessage = ex.Message;
+        }
+    }
+
+    private void ResetGame()
+    {
+        State.ResetBoard();
+        winnerMessage = string.Empty;
+        errorMessage = string.Empty;
+        pieces = new string[42];
+    }
+
+    private string CurrentTurn => (winnerMessage == string.Empty) ? $"Player {State.PlayerTurn}'s Turn" : "";
+    private string ResetStyle => (winnerMessage == string.Empty) ? "display: none;" : "";
+}
+
+<script src="js/Board.js"></script>

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "oA6EF7hBGkU=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\elora\\OneDrive\\Desktop\\ConnectFour\\ConnectFour\\ConnectFour.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\elora\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.0-rc.2.25502.107\\microsoft.aspnetcore.app.internal.assets.10.0.0-rc.2.25502.107.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,113 @@
+/* =========================================================
+   ReconnectModal.razor.css
+   ---------------------------------------------------------
+   This stylesheet defines the animations and layout for
+   the reconnect dialog. It appears when the Blazor Server
+   connection is lost or paused.
+   ========================================================= */
+
+/* By default, hide all connection state messages */
+.components-reconnect-first-attempt-visible,
+.components-reconnect-repeated-attempt-visible,
+.components-reconnect-failed-visible,
+.components-pause-visible,
+.components-resume-failed-visible,
+.components-rejoining-animation {
+    display: none;
+}
+
+/* =========================================================
+   Visibility rules for each modal state
+   ---------------------------------------------------------
+   These states are toggled by the Blazor runtime
+   depending on what connection event is happening.
+   ========================================================= */
+#components-reconnect-modal.components-reconnect-show .components-reconnect-first-attempt-visible,
+#components-reconnect-modal.components-reconnect-show .components-rejoining-animation,
+#components-reconnect-modal.components-reconnect-paused .components-pause-visible,
+#components-reconnect-modal.components-reconnect-resume-failed .components-resume-failed-visible,
+#components-reconnect-modal.components-reconnect-retrying,
+#components-reconnect-modal.components-reconnect-retrying .components-reconnect-repeated-attempt-visible,
+#components-reconnect-modal.components-reconnect-retrying .components-rejoining-animation,
+#components-reconnect-modal.components-reconnect-failed,
+#components-reconnect-modal.components-reconnect-failed .components-reconnect-failed-visible {
+    display: block;
+}
+
+/* =========================================================
+   Modal container styling
+   ========================================================= */
+#components-reconnect-modal {
+    background-color: white;
+    width: 20rem;
+    margin: 20vh auto;
+    padding: 2rem;
+    border: none;
+    border-radius: 0.5rem;
+    box-shadow: 0 3px 6px 2px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    animation: fadeOutOpacity 0.5s both;
+}
+
+/* Animate when the dialog opens */
+#components-reconnect-modal[open] {
+    animation:
+        slideUp 1.5s cubic-bezier(.05, .89, .25, 1.02) 0.3s,
+        fadeInOpacity 0.5s ease-in-out 0.3s;
+    animation-fill-mode: both;
+}
+
+/* Dimmed overlay background */
+#components-reconnect-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+    animation: fadeInOpacity 0.5s ease-in-out;
+}
+
+/* =========================================================
+   Keyframe animations
+   ========================================================= */
+@keyframes slideUp {
+    0% {
+        transform: translateY(30px) scale(0.95);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInOpacity {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes fadeOutOpacity {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* =========================================================
+   Layout for the modal contents
+   ========================================================= */
+.components-reconnect-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+#components-reconnect-modal p {
+    margin: 0;
+}
+
+#components-reconnect-modal button {
+    border: none;
+    background-color: #6b9ed2;
+    color: white;
+    padding: 4px 24px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+#components-reconnect-modal button:hover {
+    background-color: #3b

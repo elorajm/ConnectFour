@@ -1,0 +1,364 @@
+/* /Components/Board.razor.rz.scp.css */
+/* =========================================================
+   Board.razor.css
+   ---------------------------------------------------------
+   Handles the appearance of the Connect Four game board and
+   pieces, including animation and layout.
+   ========================================================= */
+
+.board[b-2hsj6j6moh] {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, 60px);
+    grid-template-rows: repeat(6, 60px);
+    gap: 5px;
+    background-color: #1f2937;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 1rem auto;
+    width: max-content;
+}
+
+/* Empty circular slots on the board */
+.container > span[b-2hsj6j6moh] {
+    display: block;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: white;
+}
+
+/* Dropped pieces */
+span[id^="piece-"][b-2hsj6j6moh] {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    transition: transform 0.2s linear;
+}
+
+/* Drop animation styles (for row 1–6) */
+.drop1[b-2hsj6j6moh] { transform: translateY(0); }
+.drop2[b-2hsj6j6moh] { transform: translateY(65px); }
+.drop3[b-2hsj6j6moh] { transform: translateY(130px); }
+.drop4[b-2hsj6j6moh] { transform: translateY(195px); }
+.drop5[b-2hsj6j6moh] { transform: translateY(260px); }
+.drop6[b-2hsj6j6moh] { transform: translateY(325px); }
+
+nav[b-2hsj6j6moh] {
+    text-align: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+nav span:hover[b-2hsj6j6moh] {
+    color: #0ea5e9;
+}
+
+.alert-danger[b-2hsj6j6moh] {
+    color: #dc2626;
+}
+
+.alert-info[b-2hsj6j6moh] {
+    color: #2563eb;
+    margin-left: 1rem;
+}
+/* /Components/ColorPicker.razor.rz.scp.css */
+/* =========================================================
+   ColorPicker.razor.css
+   ---------------------------------------------------------
+   Styles the HSL color picker controls.
+   ========================================================= */
+
+.color-picker[b-aubb0d2po7] {
+    display: inline-block;
+    margin: 1rem;
+}
+
+.color-picker div[b-aubb0d2po7] {
+    aspect-ratio: 1;
+    width: 12em;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.color-picker label[b-aubb0d2po7] {
+    display: block;
+    width: calc(12em - 3em);
+    margin-bottom: 1.5em;
+    font-weight: 600;
+}
+
+.mixed-input[b-aubb0d2po7] {
+    width: calc(12em - 3em);
+    height: 1.2em;
+    display: grid;
+    grid-template-columns: 1fr 4ch;
+    gap: 0.5em;
+}
+
+.mixed-input input[type="range"][b-aubb0d2po7] {
+    grid-column: 1 / 2;
+    width: 100%;
+}
+
+.mixed-input input[type="number"][b-aubb0d2po7] {
+    grid-column: 2 / 3;
+    width: 100%;
+    -webkit-appearance: textfield;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+/* /Components/Layout/MainLayout.razor.rz.scp.css */
+/* =========================================================
+   MainLayout.razor.css
+   ---------------------------------------------------------
+   This file styles the main app layout. It controls the
+   overall page structure, top bar, sidebar (if added),
+   and the error message UI.
+   ========================================================= */
+
+/* The overall layout container */
+.page[b-dzoor4i9v5] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* The main tag grows to fill the available space */
+main[b-dzoor4i9v5] {
+    flex: 1;
+}
+
+/* Optional sidebar styling (kept simple for future use) */
+.sidebar[b-dzoor4i9v5] {
+    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+}
+
+/* Top navigation bar styling */
+.top-row[b-dzoor4i9v5] {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #d6d5d5;
+    justify-content: flex-end;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Style for links inside the top row */
+.top-row[b-dzoor4i9v5]  a,
+.top-row[b-dzoor4i9v5]  .btn-link {
+    white-space: nowrap;
+    margin-left: 1.5rem;
+    text-decoration: none;
+}
+
+/* Hover effect for top navigation links */
+.top-row[b-dzoor4i9v5]  a:hover,
+.top-row[b-dzoor4i9v5]  .btn-link:hover {
+    text-decoration: underline;
+}
+
+/* Hide overflow for the first link */
+.top-row[b-dzoor4i9v5]  a:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================================================
+   Responsive layout adjustments
+   ---------------------------------------------------------
+   These handle how the top bar and sidebar behave on
+   smaller or larger screens.
+   ========================================================= */
+
+/* For small screens (phones/tablets) */
+@media (max-width: 640.98px) {
+    .top-row[b-dzoor4i9v5] {
+        justify-content: space-between;
+    }
+
+    .top-row[b-dzoor4i9v5]  a,
+    .top-row[b-dzoor4i9v5]  .btn-link {
+        margin-left: 0;
+    }
+}
+
+/* For larger screens (desktop view) */
+@media (min-width: 641px) {
+    .page[b-dzoor4i9v5] {
+        flex-direction: row;
+    }
+
+    /* Sidebar is fixed on the left side */
+    .sidebar[b-dzoor4i9v5] {
+        width: 250px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+    /* Keep the top row visible while scrolling */
+    .top-row[b-dzoor4i9v5] {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    /* Align authenticated user links to the right */
+    .top-row.auth[b-dzoor4i9v5]  a:first-child {
+        flex: 1;
+        text-align: right;
+        width: 0;
+    }
+
+    /* Add consistent horizontal padding */
+    .top-row[b-dzoor4i9v5],
+    article[b-dzoor4i9v5] {
+        padding-left: 2rem !important;
+        padding-right: 1.5rem !important;
+    }
+}
+
+/* =========================================================
+   Error UI styling
+   ---------------------------------------------------------
+   Displays a yellow bar at the bottom when a Blazor
+   error occurs during runtime.
+   ========================================================= */
+
+#blazor-error-ui[b-dzoor4i9v5] {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Dismiss button for the error message */
+#blazor-error-ui .dismiss[b-dzoor4i9v5] {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
+/* /Components/Layout/ReconnectModal.razor.rz.scp.css */
+/* =========================================================
+   ReconnectModal.razor.css
+   ---------------------------------------------------------
+   This stylesheet defines the animations and layout for
+   the reconnect dialog. It appears when the Blazor Server
+   connection is lost or paused.
+   ========================================================= */
+
+/* By default, hide all connection state messages */
+.components-reconnect-first-attempt-visible[b-hrtxlvwyyl],
+.components-reconnect-repeated-attempt-visible[b-hrtxlvwyyl],
+.components-reconnect-failed-visible[b-hrtxlvwyyl],
+.components-pause-visible[b-hrtxlvwyyl],
+.components-resume-failed-visible[b-hrtxlvwyyl],
+.components-rejoining-animation[b-hrtxlvwyyl] {
+    display: none;
+}
+
+/* =========================================================
+   Visibility rules for each modal state
+   ---------------------------------------------------------
+   These states are toggled by the Blazor runtime
+   depending on what connection event is happening.
+   ========================================================= */
+#components-reconnect-modal.components-reconnect-show .components-reconnect-first-attempt-visible[b-hrtxlvwyyl],
+#components-reconnect-modal.components-reconnect-show .components-rejoining-animation[b-hrtxlvwyyl],
+#components-reconnect-modal.components-reconnect-paused .components-pause-visible[b-hrtxlvwyyl],
+#components-reconnect-modal.components-reconnect-resume-failed .components-resume-failed-visible[b-hrtxlvwyyl],
+#components-reconnect-modal.components-reconnect-retrying[b-hrtxlvwyyl],
+#components-reconnect-modal.components-reconnect-retrying .components-reconnect-repeated-attempt-visible[b-hrtxlvwyyl],
+#components-reconnect-modal.components-reconnect-retrying .components-rejoining-animation[b-hrtxlvwyyl],
+#components-reconnect-modal.components-reconnect-failed[b-hrtxlvwyyl],
+#components-reconnect-modal.components-reconnect-failed .components-reconnect-failed-visible[b-hrtxlvwyyl] {
+    display: block;
+}
+
+/* =========================================================
+   Modal container styling
+   ========================================================= */
+#components-reconnect-modal[b-hrtxlvwyyl] {
+    background-color: white;
+    width: 20rem;
+    margin: 20vh auto;
+    padding: 2rem;
+    border: none;
+    border-radius: 0.5rem;
+    box-shadow: 0 3px 6px 2px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    animation: fadeOutOpacity-b-hrtxlvwyyl 0.5s both;
+}
+
+/* Animate when the dialog opens */
+#components-reconnect-modal[open][b-hrtxlvwyyl] {
+    animation:
+        slideUp-b-hrtxlvwyyl 1.5s cubic-bezier(.05, .89, .25, 1.02) 0.3s,
+        fadeInOpacity-b-hrtxlvwyyl 0.5s ease-in-out 0.3s;
+    animation-fill-mode: both;
+}
+
+/* Dimmed overlay background */
+#components-reconnect-modal[b-hrtxlvwyyl]::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+    animation: fadeInOpacity-b-hrtxlvwyyl 0.5s ease-in-out;
+}
+
+/* =========================================================
+   Keyframe animations
+   ========================================================= */
+@keyframes slideUp-b-hrtxlvwyyl {
+    0% {
+        transform: translateY(30px) scale(0.95);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInOpacity-b-hrtxlvwyyl {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes fadeOutOpacity-b-hrtxlvwyyl {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* =========================================================
+   Layout for the modal contents
+   ========================================================= */
+.components-reconnect-container[b-hrtxlvwyyl] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+#components-reconnect-modal p[b-hrtxlvwyyl] {
+    margin: 0;
+}
+
+#components-reconnect-modal button[b-hrtxlvwyyl] {
+    border: none;
+    background-color: #6b9ed2;
+    color: white;
+    padding: 4px 24px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+#components-reconnect-modal button:hover[b-hrtxlvwyyl] {
+    background-color: #3b

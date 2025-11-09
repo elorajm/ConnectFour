@@ -1,0 +1,64 @@
+/* =========================================================
+   Board.razor.css
+   ---------------------------------------------------------
+   Handles the appearance of the Connect Four game board and
+   pieces, including animation and layout.
+   ========================================================= */
+
+.board[b-2hsj6j6moh] {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, 60px);
+    grid-template-rows: repeat(6, 60px);
+    gap: 5px;
+    background-color: #1f2937;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 1rem auto;
+    width: max-content;
+}
+
+/* Empty circular slots on the board */
+.container > span[b-2hsj6j6moh] {
+    display: block;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: white;
+}
+
+/* Dropped pieces */
+span[id^="piece-"][b-2hsj6j6moh] {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    transition: transform 0.2s linear;
+}
+
+/* Drop animation styles (for row 1–6) */
+.drop1[b-2hsj6j6moh] { transform: translateY(0); }
+.drop2[b-2hsj6j6moh] { transform: translateY(65px); }
+.drop3[b-2hsj6j6moh] { transform: translateY(130px); }
+.drop4[b-2hsj6j6moh] { transform: translateY(195px); }
+.drop5[b-2hsj6j6moh] { transform: translateY(260px); }
+.drop6[b-2hsj6j6moh] { transform: translateY(325px); }
+
+nav[b-2hsj6j6moh] {
+    text-align: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+nav span:hover[b-2hsj6j6moh] {
+    color: #0ea5e9;
+}
+
+.alert-danger[b-2hsj6j6moh] {
+    color: #dc2626;
+}
+
+.alert-info[b-2hsj6j6moh] {
+    color: #2563eb;
+    margin-left: 1rem;
+}

@@ -1,0 +1,45 @@
+/* =========================================================
+   ColorPicker.razor.css
+   ---------------------------------------------------------
+   Styles the HSL color picker controls.
+   ========================================================= */
+
+.color-picker {
+    display: inline-block;
+    margin: 1rem;
+}
+
+.color-picker div {
+    aspect-ratio: 1;
+    width: 12em;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.color-picker label {
+    display: block;
+    width: calc(12em - 3em);
+    margin-bottom: 1.5em;
+    font-weight: 600;
+}
+
+.mixed-input {
+    width: calc(12em - 3em);
+    height: 1.2em;
+    display: grid;
+    grid-template-columns: 1fr 4ch;
+    gap: 0.5em;
+}
+
+.mixed-input input[type="range"] {
+    grid-column: 1 / 2;
+    width: 100%;
+}
+
+.mixed-input input[type="number"] {
+    grid-column: 2 / 3;
+    width: 100%;
+    -webkit-appearance: textfield;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}

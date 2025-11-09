@@ -1,0 +1,138 @@
+/* =========================================================
+   MainLayout.razor.css
+   ---------------------------------------------------------
+   This file styles the main app layout. It controls the
+   overall page structure, top bar, sidebar (if added),
+   and the error message UI.
+   ========================================================= */
+
+/* The overall layout container */
+.page[b-dzoor4i9v5] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* The main tag grows to fill the available space */
+main[b-dzoor4i9v5] {
+    flex: 1;
+}
+
+/* Optional sidebar styling (kept simple for future use) */
+.sidebar[b-dzoor4i9v5] {
+    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+}
+
+/* Top navigation bar styling */
+.top-row[b-dzoor4i9v5] {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #d6d5d5;
+    justify-content: flex-end;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Style for links inside the top row */
+.top-row[b-dzoor4i9v5]  a,
+.top-row[b-dzoor4i9v5]  .btn-link {
+    white-space: nowrap;
+    margin-left: 1.5rem;
+    text-decoration: none;
+}
+
+/* Hover effect for top navigation links */
+.top-row[b-dzoor4i9v5]  a:hover,
+.top-row[b-dzoor4i9v5]  .btn-link:hover {
+    text-decoration: underline;
+}
+
+/* Hide overflow for the first link */
+.top-row[b-dzoor4i9v5]  a:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================================================
+   Responsive layout adjustments
+   ---------------------------------------------------------
+   These handle how the top bar and sidebar behave on
+   smaller or larger screens.
+   ========================================================= */
+
+/* For small screens (phones/tablets) */
+@media (max-width: 640.98px) {
+    .top-row[b-dzoor4i9v5] {
+        justify-content: space-between;
+    }
+
+    .top-row[b-dzoor4i9v5]  a,
+    .top-row[b-dzoor4i9v5]  .btn-link {
+        margin-left: 0;
+    }
+}
+
+/* For larger screens (desktop view) */
+@media (min-width: 641px) {
+    .page[b-dzoor4i9v5] {
+        flex-direction: row;
+    }
+
+    /* Sidebar is fixed on the left side */
+    .sidebar[b-dzoor4i9v5] {
+        width: 250px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+    /* Keep the top row visible while scrolling */
+    .top-row[b-dzoor4i9v5] {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    /* Align authenticated user links to the right */
+    .top-row.auth[b-dzoor4i9v5]  a:first-child {
+        flex: 1;
+        text-align: right;
+        width: 0;
+    }
+
+    /* Add consistent horizontal padding */
+    .top-row[b-dzoor4i9v5],
+    article[b-dzoor4i9v5] {
+        padding-left: 2rem !important;
+        padding-right: 1.5rem !important;
+    }
+}
+
+/* =========================================================
+   Error UI styling
+   ---------------------------------------------------------
+   Displays a yellow bar at the bottom when a Blazor
+   error occurs during runtime.
+   ========================================================= */
+
+#blazor-error-ui[b-dzoor4i9v5] {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Dismiss button for the error message */
+#blazor-error-ui .dismiss[b-dzoor4i9v5] {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
